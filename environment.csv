@@ -1,0 +1,8 @@
+key,value
+python,3.13.18
+implementation,CPython
+os,Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39
+machine,x86_64
+processor,Intel(R) Xeon(R) Processor @ 2.10GHz
+numpy,2.5.3
+seed,20261213

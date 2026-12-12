@@ -1,0 +1,10 @@
+variant,n,reps,median_ms
+fisher_yates,1000,10,0.234328
+fisher_yates_float,1000,10,0.094261
+random_sort,1000,10,0.145387
+fisher_yates,100000,10,32.446202
+fisher_yates_float,100000,10,18.170885
+random_sort,100000,10,23.469985
+fisher_yates,1000000,10,572.270670
+fisher_yates_float,1000000,10,363.675837
+random_sort,1000000,10,358.552985

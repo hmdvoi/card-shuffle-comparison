@@ -1,0 +1,5 @@
+method,trials,mean_abs_dev,max_abs_dev,fixed_points_mean
+naive,100000,0.0916,0.3879,0.8970
+fisher_yates,100000,0.0182,0.0733,1.0070
+random_sort,100000,0.0180,0.0905,1.0012
+riffle7,100000,0.0213,0.2428,1.0064

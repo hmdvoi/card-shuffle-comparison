@@ -1,0 +1,5 @@
+method,n,peak_extra_kb,code_lines
+naive,100000,0.2,5
+fisher_yates,100000,0.3,4
+random_sort,100000,3903.9,3
+riffle7,100000,781.6,25
