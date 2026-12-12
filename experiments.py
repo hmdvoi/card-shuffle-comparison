@@ -1,9 +1,9 @@
-"""실험 ①~⑤를 실행하고 결과를 results/ 폴더에 CSV로 저장한다.
+"""실험 ①~⑤를 실행하고 결과를 같은 폴더에 CSV로 저장한다.
 
 사용법:
-    python src/experiments.py all          # 전부 (약 2분)
-    python src/experiments.py speed        # 하나만
-    python src/experiments.py all --quick  # 반복 횟수를 1/20로 줄인 빠른 확인용
+    python experiments.py all          # 전부 (약 2분)
+    python experiments.py speed        # 하나만
+    python experiments.py all --quick  # 반복 횟수를 1/20로 줄인 빠른 확인용
 
 실험 목록
     speed    ① 속도: n = 10 ~ 10^6, 크기마다 10회, 중앙값
@@ -37,8 +37,8 @@ from scipy.stats import chisquare
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shuffles import LABELS, METHODS, fisher_yates, riffle_once  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTS = os.path.join(ROOT, "results")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RESULTS = ROOT  # 결과 CSV는 코드와 같은 폴더에 저장한다
 SEED = 20261213
 
 
@@ -53,7 +53,7 @@ def write_csv(name, header, rows):
         w = csv.writer(f)
         w.writerow(header)
         w.writerows(rows)
-    log(f"  -> results/{name}")
+    log(f"  -> {name}")
 
 
 # ---------------------------------------------------------------- 환경

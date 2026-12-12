@@ -1,7 +1,7 @@
-"""results/의 CSV를 읽어 figures/에 그래프를 그린다.
+"""실험 결과 CSV를 읽어 그래프(PNG)를 같은 폴더에 그린다.
 
 사용법:
-    python src/plots.py
+    python plots.py
 """
 
 import csv
@@ -19,9 +19,9 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shuffles import LABELS, METHODS  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTS = os.path.join(ROOT, "results")
-FIGURES = os.path.join(ROOT, "figures")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+RESULTS = ROOT  # CSV와 그래프 모두 코드와 같은 폴더에 둔다
+FIGURES = ROOT
 
 # 한글 글꼴: 리눅스(Noto), 윈도우(맑은 고딕), 맥(애플고딕) 순으로 찾는다.
 warnings.filterwarnings("ignore", message="findfont")
@@ -71,7 +71,7 @@ def save(fig, name):
     path = os.path.join(FIGURES, name)
     fig.savefig(path, dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"  -> figures/{name}")
+    print(f"  -> {name}")
 
 
 # ---------------------------------------------------------------- ① 속도

@@ -3,8 +3,7 @@
 고급알고리즘 개인프로젝트 · 2025193122 이도근
 
 카드 n장을 섞는 네 가지 방식을 **같은 언어(Python 3), 같은 난수 생성기, 같은 컴퓨터**에서 돌려
-속도, 공평성, 메모리를 비교한다. 보고서는 [`report/report.pdf`](report/report.pdf)
-(원본 [`report/REPORT.md`](report/REPORT.md)).
+속도, 공평성, 메모리를 비교한다. 보고서는 [`report.pdf`](report.pdf) (원본 [`REPORT.md`](REPORT.md)).
 
 | 방식 | 한 줄 설명 | 이론 복잡도 |
 | --- | --- | --- |
@@ -13,21 +12,19 @@
 | 랜덤 정렬 | 카드마다 무작위 실수를 붙이고 그 값으로 정렬 | O(n log n) |
 | 리플 ×7 | 덱을 반으로 갈라 한 장씩 떨어뜨리며 합치기(GSR 모델)를 7번 | O(7n) |
 
-## 폴더 구조
+## 파일 구성
 
-```
-card-shuffle-comparison/
-├── README.md
-├── requirements.txt
-├── src/
-│   ├── shuffles.py      # 셔플 4가지 구현 (직접 작성)
-│   ├── experiments.py   # 실험 ①~⑤ 실행 → results/*.csv
-│   └── plots.py         # results/*.csv → figures/*.png
-├── results/             # 실험 결과 (CSV) — 보고서의 모든 숫자가 여기서 나옴
-├── figures/             # 그래프 (PNG)
-├── report/              # 보고서 (REPORT.md, report.pdf)
-└── run_log.txt          # 보고서에 쓴 실행의 콘솔 출력 그대로
-```
+모든 파일이 저장소 맨 위 한 폴더에 있다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `shuffles.py` | 셔플 4가지 구현 |
+| `experiments.py` | 실험 ①~⑥ 실행 → 결과 CSV 저장 |
+| `plots.py` | 결과 CSV → 그래프 PNG |
+| `*.csv` | 실험 결과 (보고서의 모든 숫자가 여기서 나옴) |
+| `fig1_*.png` ~ `fig8_*.png` | 그래프와 실행 화면 |
+| `report.pdf`, `REPORT.md` | 보고서 (PDF와 원본) |
+| `run_log.txt` | 보고서에 쓴 실행의 콘솔 출력 그대로 (파일을 폴더별로 나눠 두었던 때 실행해서 저장 경로가 `results/`로 찍혀 있다) |
 
 ## 실행 방법
 
@@ -41,23 +38,23 @@ cd card-shuffle-comparison
 # 2. 라이브러리 설치 (numpy, scipy, matplotlib)
 pip install -r requirements.txt
 
-# 3. 실험 전부 실행 (약 2분, results/ 에 CSV 저장)
-python src/experiments.py all
+# 3. 실험 전부 실행 (약 2분, 결과 CSV를 같은 폴더에 저장)
+python experiments.py all
 
-# 4. 그래프 그리기 (figures/ 에 PNG 저장)
-python src/plots.py
+# 4. 그래프 그리기 (PNG를 같은 폴더에 저장)
+python plots.py
 ```
 
 먼저 동작만 확인하려면 반복 횟수를 1/20로 줄인 빠른 모드를 쓴다. (약 20초)
 
 ```bash
-python src/experiments.py all --quick
+python experiments.py all --quick
 ```
 
 실험 하나만 돌릴 수도 있다: `speed`, `why`, `memory`, `order`, `position`, `riffle`
 
 ```bash
-python src/experiments.py order
+python experiments.py order
 ```
 
 ## 실험 목록
@@ -77,7 +74,7 @@ python src/experiments.py order
 
 - **공평성 실험(②③④)**: 시드(`SEED = 20261213`)가 고정되어 있어 같은 Python 버전이면 같은 숫자가 나온다.
 - **속도 실험(①)**: 실행 시간은 컴퓨터마다 다르다. 다만 방식 사이의 순위와 비율은 비슷하게 나와야 한다.
-  보고서의 숫자를 잰 환경은 `results/environment.csv`에 있다.
+  보고서의 숫자를 잰 환경은 `environment.csv`에 있다.
 
 ## 사용한 것
 
